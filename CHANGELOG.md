@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.4.12](https://github.com/ArnauFauquer/Realm-Keeper/compare/v0.4.11...v0.4.12) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency mermaid to v13 ([#128](https://github.com/ArnauFauquer/Realm-Keeper/issues/128)) ([60cbb52](https://github.com/ArnauFauquer/Realm-Keeper/commit/60cbb52864c16f583f4edadae4f98d31ea9bfd43))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency @fontsource-variable/space-grotesk to v5.3.1 ([#124](https://github.com/ArnauFauquer/Realm-Keeper/issues/124)) ([8ffa302](https://github.com/ArnauFauquer/Realm-Keeper/commit/8ffa30261107fd20d8718e0cd0dea9c873114275))
+* **deps:** update dependency @vitejs/plugin-vue to v6.1.1 ([#120](https://github.com/ArnauFauquer/Realm-Keeper/issues/120)) ([dab66cd](https://github.com/ArnauFauquer/Realm-Keeper/commit/dab66cdfccd156e73dee332825085cdc184f0e3b))
+* **deps:** update dependency @vue/test-utils to v2.6.0 ([#109](https://github.com/ArnauFauquer/Realm-Keeper/issues/109)) ([a98a385](https://github.com/ArnauFauquer/Realm-Keeper/commit/a98a3859bff23100db4525bf16713f9518806b28))
+* **deps:** update dependency axios to v1.22.0 ([#121](https://github.com/ArnauFauquer/Realm-Keeper/issues/121)) ([80918e9](https://github.com/ArnauFauquer/Realm-Keeper/commit/80918e95c5276955b01349fc706011b28bcd0797))
+* **deps:** update dependency dompurify to v3.4.18 ([#107](https://github.com/ArnauFauquer/Realm-Keeper/issues/107)) ([e8012d8](https://github.com/ArnauFauquer/Realm-Keeper/commit/e8012d8c5f4e54b8a124d6e3e05eff63dd6b2699))
+* **deps:** update dependency dompurify to v3.5.1 ([#114](https://github.com/ArnauFauquer/Realm-Keeper/issues/114)) ([dd4b6c0](https://github.com/ArnauFauquer/Realm-Keeper/commit/dd4b6c01bf26cae9847ffc2ccb68206ccc16a7a5))
+* **deps:** update dependency fastapi to v0.162.7 ([#104](https://github.com/ArnauFauquer/Realm-Keeper/issues/104)) ([b770811](https://github.com/ArnauFauquer/Realm-Keeper/commit/b770811221efc056dfa1748fbc04986476c73b97))
+* **deps:** update dependency fastapi to v0.163.1 ([#108](https://github.com/ArnauFauquer/Realm-Keeper/issues/108)) ([fe4a92d](https://github.com/ArnauFauquer/Realm-Keeper/commit/fe4a92d438494b209fe949ceefb93fea8b051fb1))
+* **deps:** update dependency fastapi to v0.163.2 ([#110](https://github.com/ArnauFauquer/Realm-Keeper/issues/110)) ([8963554](https://github.com/ArnauFauquer/Realm-Keeper/commit/8963554f33ee18223f4b6e6fe6044d864e3612b4))
+* **deps:** update dependency fastapi to v0.165.0 ([#112](https://github.com/ArnauFauquer/Realm-Keeper/issues/112)) ([6ec0fb2](https://github.com/ArnauFauquer/Realm-Keeper/commit/6ec0fb2a8e816174acdd5efa064c54acb6bd05dc))
+* **deps:** update dependency fastapi to v0.168.1 ([#123](https://github.com/ArnauFauquer/Realm-Keeper/issues/123)) ([d2ca3b8](https://github.com/ArnauFauquer/Realm-Keeper/commit/d2ca3b8877d2d18fc60659c6517b2b944a108be0))
+* **deps:** update dependency glob to v15 ([#119](https://github.com/ArnauFauquer/Realm-Keeper/issues/119)) ([36e85d5](https://github.com/ArnauFauquer/Realm-Keeper/commit/36e85d51e490d8c9df164ea7839154d438800763))
+* **deps:** update dependency jsdom to v31.0.1 ([#103](https://github.com/ArnauFauquer/Realm-Keeper/issues/103)) ([6931fc4](https://github.com/ArnauFauquer/Realm-Keeper/commit/6931fc4f6a5abf7ed5f6567176a9181b775d58d8))
+* **deps:** update dependency markdown-it to v15.1.0 ([#126](https://github.com/ArnauFauquer/Realm-Keeper/issues/126)) ([022934e](https://github.com/ArnauFauquer/Realm-Keeper/commit/022934e24e0206b23a0a646ab7113072c5d86889))
+* **deps:** update dependency mermaid to v12.4.1 ([#118](https://github.com/ArnauFauquer/Realm-Keeper/issues/118)) ([63de280](https://github.com/ArnauFauquer/Realm-Keeper/commit/63de2801236d562e45f7d5aa62599e6f46256df7))
+* **deps:** update dependency vite to v8.4.4 ([#116](https://github.com/ArnauFauquer/Realm-Keeper/issues/116)) ([b43772f](https://github.com/ArnauFauquer/Realm-Keeper/commit/b43772f0d44542ef820a0bd2bfcbf2c67efafadb))
+* **deps:** update dependency vitest to v5.1.1 ([#111](https://github.com/ArnauFauquer/Realm-Keeper/issues/111)) ([8e4d56b](https://github.com/ArnauFauquer/Realm-Keeper/commit/8e4d56bbed15ed34cd0baf4bef3ea976ae41676b))
+* **deps:** update dependency vitest to v5.1.2 ([#115](https://github.com/ArnauFauquer/Realm-Keeper/issues/115)) ([68ac16a](https://github.com/ArnauFauquer/Realm-Keeper/commit/68ac16a971fe155efd532b6d7501b8cc4cb41d69))
+* **deps:** update dependency vue to v3.5.46 ([#113](https://github.com/ArnauFauquer/Realm-Keeper/issues/113)) ([ab5b239](https://github.com/ArnauFauquer/Realm-Keeper/commit/ab5b2399cdc9da01bd77eb1671760b82c0c9707d))
+* **deps:** update dependency vue to v3.5.47 ([#122](https://github.com/ArnauFauquer/Realm-Keeper/issues/122)) ([68befe3](https://github.com/ArnauFauquer/Realm-Keeper/commit/68befe32092e6b9175a1385a975df819cf88156c))
+* **deps:** update dependency vue-router to v5.5.1 ([#105](https://github.com/ArnauFauquer/Realm-Keeper/issues/105)) ([14b28fb](https://github.com/ArnauFauquer/Realm-Keeper/commit/14b28fb6a7ec7b022b70cc20241c4991ed1344c1))
+* **deps:** update dependency vue-router to v5.7.1 ([#117](https://github.com/ArnauFauquer/Realm-Keeper/issues/117)) ([bf98824](https://github.com/ArnauFauquer/Realm-Keeper/commit/bf988245e294003ac96edfb7a4f17669d2556ef1))
+* **deps:** update dependency vue-router to v5.7.2 ([#127](https://github.com/ArnauFauquer/Realm-Keeper/issues/127)) ([76c7865](https://github.com/ArnauFauquer/Realm-Keeper/commit/76c7865bb15095eb9bbdfa2a790a0274e146196c))
+
 ## [0.4.11](https://github.com/ArnauFauquer/Realm-Keeper/compare/v0.4.10...v0.4.11) (2026-11-12)
 
 
