@@ -16,7 +16,7 @@
     "dompurify": "^3.4.17",
     "markdown-it": "^15.0.0",
     "mermaid": "^13.0.0",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "vue": "^3.3.8",
     "vue-router": "^5.0.0"
   },
