@@ -101,10 +101,18 @@ def stream_body(body, chunk_size: int = 64 * 1024) -> Iterator[bytes]:
     in a track) so its connection goes back to the pool. Closed with close(),
     not `with`: a `with` on a StreamingBody hands out the raw urllib3 stream,
     which has no iter_chunks (that served no image in 0.4.0)."""
-    try:
-        yield from body.iter_chunks(chunk_size=chunk_size)
-    finally:
-        body.close()
+    def chunks():
+        try:
+            yield b""
+            yield from body.iter_chunks(chunk_size=chunk_size)
+        finally:
+            body.close()
+
+    # Enter the try without reading from S3. Closing a generator that hasn't
+    # started skips its finally, but get_object has already opened the body.
+    stream = chunks()
+    next(stream)
+    return stream
 
 
 def _sanitize_segment(name: str) -> str:
