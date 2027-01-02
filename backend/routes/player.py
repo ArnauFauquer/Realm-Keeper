@@ -8,11 +8,10 @@ from typing import Dict
 
 from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
-from fastapi.responses import StreamingResponse
 
 from config.logging import get_logger
-from routes.observatory import UPLOADED_FILE_HEADERS
 from routes.errors import storage_unavailable
+from routes.observatory import UPLOADED_FILE_HEADERS, MediaResponse
 from services import storage_service
 from services.doc_backend import DocBackendError
 from services.doc_registry import doc_backend
@@ -115,7 +114,7 @@ def stream_track(key: str, request: Request):
     if track["content_range"]:
         headers["Content-Range"] = track["content_range"]
 
-    return StreamingResponse(
+    return MediaResponse(
         track["chunks"],
         status_code=206 if track["content_range"] else 200,
         media_type=storage_service.content_type_for(key),

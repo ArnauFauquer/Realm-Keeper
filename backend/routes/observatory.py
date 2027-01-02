@@ -38,6 +38,21 @@ UPLOADED_FILE_HEADERS = {
 EXPORT_SPOOL_BYTES = 64 * 1024 * 1024
 
 
+class MediaResponse(StreamingResponse):
+    """Close the store's iterator even if sending the headers fails before
+    StreamingResponse asks it for the first chunk."""
+
+    def __init__(self, chunks, **kwargs):
+        super().__init__(chunks, **kwargs)
+        self._chunks = chunks
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            await blocking(self._chunks.close)
+
+
 class FolderBody(BaseModel):
     path: str
 
@@ -163,7 +178,7 @@ def make_observatory_router(
         # A paired screen's check may read the document on screen from storage.
         await blocking(image_viewer, request, name)
         chunks, length, content_type = await blocking(observatory.open_image, name)
-        return StreamingResponse(
+        return MediaResponse(
             chunks, media_type=content_type, headers={"Content-Length": str(length), **UPLOADED_FILE_HEADERS},
         )
 

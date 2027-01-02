@@ -39,14 +39,6 @@ import pytest  # noqa: E402
 from botocore.exceptions import ClientError  # noqa: E402
 
 
-def _Body(data: bytes):
-    """A response body: botocore's own StreamingBody, so the code reads it as
-    it reads S3's. (A look-alike hid that `with body as b` gives the raw
-    urllib3 stream, not the body: 0.4.0 served no image.)"""
-    from botocore.response import StreamingBody
-    return StreamingBody(io.BytesIO(data), len(data))
-
-
 class FakeS3:
     """Just enough of boto3's S3 client for the document backend, the player's
     storage functions, and the migration to the Observatory."""
@@ -59,13 +51,20 @@ class FakeS3:
         return ClientError({"Error": {"Code": "NoSuchKey", "Message": "missing"}}, op)
 
     def get_object(self, Bucket, Key, Range=None):
+        from botocore.response import StreamingBody
+
         if Key not in self.objects:
             raise self._missing("GetObject")
         data = self.objects[Key]
         if Range:
             first, last = Range[len("bytes="):].split("-")
             data = data[int(first):int(last) + 1]
-        return {"Body": _Body(data), "ContentLength": len(data)}
+        # Use botocore's real body: a look-alike hid that `with body as b`
+        # gives the raw stream (0.4.0 served no image). Keep both alive so
+        # tests can check that the app closed the stream before GC does.
+        self.last_stream = io.BytesIO(data)
+        self.last_body = StreamingBody(self.last_stream, len(data))
+        return {"Body": self.last_body, "ContentLength": len(data)}
 
     def put_object(self, Bucket, Key, Body, ContentType=None, **_):
         self.objects[Key] = Body if isinstance(Body, bytes) else Body.encode()
